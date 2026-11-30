@@ -105,7 +105,7 @@ class PnLoggerImpl implements PnLogger {
     @Override
     public void logInvokationResultDownstreamFailed(String service, String description, Throwable t, Function<String, String> maskFun) {
         String details = elabExceptionMessage(t);
-        log.error("[DOWNSTREAM] Service {} returned errors={} details={}", service, description == null ? "<not specified>" : maskFun.apply(description), details == null ? "<not specified>" : maskFun.apply(details));
+        log.error("[DOWNSTREAM] Service {} returned errors={} details={}", service, description == null ? "<not specified>" : description, details == null ? "<not specified>" : maskFun.apply(details));
     }
 
     @Override
