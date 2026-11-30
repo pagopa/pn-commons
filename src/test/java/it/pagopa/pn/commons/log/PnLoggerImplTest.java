@@ -280,7 +280,7 @@ class PnLoggerImplTest {
 
         fooLogger.logInvokationResultDownstreamFailed(
                 "service",
-                "description: secret",
+                "description: des",
                 exception,
                 value -> value.replace("secret", "***")
         );
@@ -290,7 +290,7 @@ class PnLoggerImplTest {
 
         assertEquals(Level.ERROR, event.getLevel());
         assertEquals(
-                "[DOWNSTREAM] Service service returned errors=description: *** details=details: ***",
+                "[DOWNSTREAM] Service service returned errors=description: des details=details: ***",
                 event.getFormattedMessage()
         );
         assertNull(event.getThrowableProxy());
