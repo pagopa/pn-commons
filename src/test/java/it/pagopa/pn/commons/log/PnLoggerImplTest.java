@@ -217,6 +217,25 @@ class PnLoggerImplTest {
     }
 
     @Test
+    void infoInvokingCampaign() {
+        //Given
+        String str = "processo";
+        String service = PnLogger.EXTERNAL_SERVICES.PN_CAMPAIGN;
+
+
+        //When
+        fooLogger.logInvokingExternalService(service, str);
+
+        //Then
+        // JUnit assertions
+        List<ILoggingEvent> logsList = listAppender.list;
+        Assertions.assertEquals("Invoking external service " + service + " " + str + ". Waiting Sync response.", logsList.get(0)
+                .getFormattedMessage());
+        Assertions.assertEquals(Level.INFO, logsList.get(0)
+                .getLevel());
+    }
+
+    @Test
     void infoInvokingDownstreamExternalServiceD() {
         //Given
         String str = "processo";
